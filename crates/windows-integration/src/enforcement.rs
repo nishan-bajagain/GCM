@@ -85,7 +85,7 @@ impl EnforcementProvider for WindowsEnforcementProvider {
 }
 
 #[cfg(windows)]
-fn lock_active_session_or_disconnect(disconnect_only: bool) -> Result<(), WinError> {
+fn lock_active_session_or_disconnect(_disconnect_only: bool) -> Result<(), WinError> {
     use windows::Win32::System::RemoteDesktop::{
         WTSDisconnectSession, WTSGetActiveConsoleSessionId, WTS_CURRENT_SERVER_HANDLE,
     };
@@ -96,15 +96,10 @@ fn lock_active_session_or_disconnect(disconnect_only: bool) -> Result<(), WinErr
         if session_id == u32::MAX {
             return Ok(());
         }
-        if disconnect_only {
-            WTSDisconnectSession(Some(WTS_CURRENT_SERVER_HANDLE), session_id, false)
-                .map_err(|e| WinError::WinApi(e.to_string()))?;
-        } else {
-            // From a LocalSystem service, WTSDisconnectSession returns the console to the
-            // secure Winlogon desktop without killing any user processes or games.
-            WTSDisconnectSession(Some(WTS_CURRENT_SERVER_HANDLE), session_id, false)
-                .map_err(|e| WinError::WinApi(e.to_string()))?;
-        }
+        // From a LocalSystem service, WTSDisconnectSession returns the console to the
+        // secure Winlogon desktop without killing any user processes or games.
+        WTSDisconnectSession(Some(WTS_CURRENT_SERVER_HANDLE), session_id, false)
+            .map_err(|e| WinError::WinApi(e.to_string()))?;
     }
     Ok(())
 }

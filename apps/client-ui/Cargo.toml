@@ -1,0 +1,21 @@
+[package]
+name = "client-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+eframe.workspace = true
+gz-logging.workspace = true
+gz-networking.workspace = true
+gz-shared.workspace = true
+gz-ui-kit.workspace = true
+gz-windows-integration.workspace = true
+tokio.workspace = true
+tracing.workspace = true

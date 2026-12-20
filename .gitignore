@@ -1,0 +1,11 @@
+/target
+/vendor
+/dist
+/.cargo/config.toml
+**/*.rs.bk
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.exe
+*.pdb

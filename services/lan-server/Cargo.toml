@@ -1,0 +1,42 @@
+[package]
+name = "lan-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+base64.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+gz-authentication.workspace = true
+gz-database.workspace = true
+gz-domain.workspace = true
+gz-logging.workspace = true
+gz-networking.workspace = true
+gz-pki.workspace = true
+gz-shared.workspace = true
+hex.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+toml.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+client-agent = { path = "../client-agent" }
+gz-local-storage.workspace = true
+gz-windows-integration.workspace = true

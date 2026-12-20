@@ -1,0 +1,27 @@
+[package]
+name = "gz-database"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+argon2.workspace = true
+async-trait.workspace = true
+blake3.workspace = true
+chacha20poly1305.workspace = true
+gz-domain.workspace = true
+gz-shared.workspace = true
+hex.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+zeroize.workspace = true

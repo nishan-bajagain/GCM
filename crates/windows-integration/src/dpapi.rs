@@ -10,7 +10,7 @@ pub fn dpapi_protect(plaintext: &[u8]) -> Result<Vec<u8>, WinError> {
         CryptProtectData, CRYPTPROTECT_LOCAL_MACHINE, CRYPT_INTEGER_BLOB,
     };
 
-    let mut in_blob = CRYPT_INTEGER_BLOB {
+    let in_blob = CRYPT_INTEGER_BLOB {
         cbData: u32::try_from(plaintext.len())
             .map_err(|_| WinError::InvalidInput("data too large".into()))?,
         pbData: plaintext.as_ptr().cast_mut(),
@@ -21,7 +21,7 @@ pub fn dpapi_protect(plaintext: &[u8]) -> Result<Vec<u8>, WinError> {
     // `out_blob` is allocated by CryptProtectData and freed via `LocalFree` below.
     unsafe {
         CryptProtectData(
-            &mut in_blob,
+            &in_blob,
             None,
             None,
             None,
@@ -44,7 +44,7 @@ pub fn dpapi_unprotect(ciphertext: &[u8]) -> Result<Vec<u8>, WinError> {
     use windows::Win32::Foundation::{LocalFree, HLOCAL};
     use windows::Win32::Security::Cryptography::{CryptUnprotectData, CRYPT_INTEGER_BLOB};
 
-    let mut in_blob = CRYPT_INTEGER_BLOB {
+    let in_blob = CRYPT_INTEGER_BLOB {
         cbData: u32::try_from(ciphertext.len())
             .map_err(|_| WinError::InvalidInput("data too large".into()))?,
         pbData: ciphertext.as_ptr().cast_mut(),
@@ -53,7 +53,7 @@ pub fn dpapi_unprotect(ciphertext: &[u8]) -> Result<Vec<u8>, WinError> {
 
     // SAFETY: `in_blob` points to valid `ciphertext`; `out_blob` is freed via `LocalFree`.
     unsafe {
-        CryptUnprotectData(&mut in_blob, None, None, None, None, 0, &mut out_blob)
+        CryptUnprotectData(&in_blob, None, None, None, None, 0, &mut out_blob)
             .map_err(|e| WinError::WinApi(e.to_string()))?;
 
         let slice = std::slice::from_raw_parts(out_blob.pbData, out_blob.cbData as usize);

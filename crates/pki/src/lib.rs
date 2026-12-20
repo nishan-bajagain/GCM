@@ -145,6 +145,11 @@ pub fn parse_key_pem(pem: &str) -> Result<PrivateKeyDer<'static>, PkiError> {
     Ok(PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(der)))
 }
 
+#[allow(deprecated)]
+fn ring_provider() -> Arc<rustls::crypto::CryptoProvider> {
+    Arc::new(rustls::crypto::ring::default_provider())
+}
+
 /// Builds a `rustls::ServerConfig` presenting the server leaf cert and Zone CA chain.
 pub fn build_server_tls_config(
     ca_cert_pem: &str,
@@ -154,11 +159,10 @@ pub fn build_server_tls_config(
     let ca = parse_cert_pem(ca_cert_pem)?;
     let key = parse_key_pem(&server.server_key_pem)?;
 
-    let cfg =
-        ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-            .with_safe_default_protocol_versions()?
-            .with_no_client_auth()
-            .with_single_cert(vec![leaf, ca], key)?;
+    let cfg = ServerConfig::builder_with_provider(ring_provider())
+        .with_safe_default_protocol_versions()?
+        .with_no_client_auth()
+        .with_single_cert(vec![leaf, ca], key)?;
 
     Ok(Arc::new(cfg))
 }
@@ -182,11 +186,10 @@ pub fn build_pinned_client_tls_config(
     let mut roots = RootCertStore::empty();
     roots.add(ca_der)?;
 
-    let cfg =
-        ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-            .with_safe_default_protocol_versions()?
-            .with_root_certificates(roots)
-            .with_no_client_auth();
+    let cfg = ClientConfig::builder_with_provider(ring_provider())
+        .with_safe_default_protocol_versions()?
+        .with_root_certificates(roots)
+        .with_no_client_auth();
 
     Ok(Arc::new(cfg))
 }

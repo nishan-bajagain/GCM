@@ -3,7 +3,6 @@
 use std::str::FromStr;
 
 use async_trait::async_trait;
-use gz_domain::PricingConfig;
 use gz_shared::{
     AdminId, AdminRole, CommandId, CommandPayload, DeviceId, DeviceStatus, EnforcementMode,
     PackageId, PairingTokenId, PaymentId, PaymentMethod, SessionId, SessionStatus,

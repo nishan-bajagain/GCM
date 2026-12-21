@@ -166,35 +166,55 @@ impl AgentEngine {
             return msg;
         }
 
-        let (ui_state, remaining_secs) = if let Some(sess) = inner.persisted.active_session.as_mut()
+        let (ui_state, remaining_secs) = if let Some(sess) = inner.persisted.active_session.as_ref()
         {
-            sess.last_verified_server_utc = now;
-            if sess.status == SessionStatus::Expired {
+            let status = sess.status;
+            let authorized_until_utc = sess.authorized_until_utc;
+            let warning_minutes = sess.warning_minutes.clone();
+            let enforcement_mode = sess.enforcement_mode;
+
+            if status == SessionStatus::Expired {
+                if let Some(sess) = inner.persisted.active_session.as_mut() {
+                    sess.last_verified_server_utc = now;
+                }
+                let _ = self.enforcement.apply_expired(enforcement_mode);
                 (UiSessionState::Expired, 0)
             } else {
-                let rem = (sess.authorized_until_utc - now).whole_seconds();
+                let rem = (authorized_until_utc - now).whole_seconds();
                 if rem <= 0 {
-                    sess.status = SessionStatus::Expired;
+                    if let Some(sess) = inner.persisted.active_session.as_mut() {
+                        sess.last_verified_server_utc = now;
+                        sess.status = SessionStatus::Expired;
+                    }
                     changed = true;
-                    let _ = self.enforcement.apply_expired(sess.enforcement_mode);
+                    let _ = self.enforcement.apply_expired(enforcement_mode);
                     (UiSessionState::Expired, 0)
                 } else {
                     let rem_u64 = u64::try_from(rem).unwrap_or(0);
                     let mut warning_hit = false;
-                    for &w in &sess.warning_minutes {
+                    for w in warning_minutes {
                         if w > 0
                             && rem <= i64::from(w) * 60
                             && !inner.triggered_warnings.contains(&w)
                         {
                             inner.triggered_warnings.insert(w);
-                            sess.status = SessionStatus::Warning;
                             inner.last_warning_banner =
                                 Some(format!("{w} minute(s) remaining in your session"));
                             warning_hit = true;
                             changed = true;
                         }
                     }
-                    let ui_s = if warning_hit || sess.status == SessionStatus::Warning {
+                    let session_status = if let Some(sess) = inner.persisted.active_session.as_mut()
+                    {
+                        sess.last_verified_server_utc = now;
+                        if warning_hit {
+                            sess.status = SessionStatus::Warning;
+                        }
+                        sess.status
+                    } else {
+                        SessionStatus::Available
+                    };
+                    let ui_s = if warning_hit || session_status == SessionStatus::Warning {
                         UiSessionState::Warning
                     } else {
                         UiSessionState::Active

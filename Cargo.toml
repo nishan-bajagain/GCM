@@ -88,7 +88,7 @@ rustls-pki-types = "1.11.0"
 # Async & Database
 tokio = { version = "1.43.0", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "signal"] }
 async-trait = "0.1.86"
-sqlx = { version = "0.8.3", default-features = false, features = ["runtime-tokio", "sqlite", "migrate"] }
+sqlx = { version = "0.8.3", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate"] }
 
 # HTTP, WebSocket & Config
 axum = { version = "0.8.1", features = ["ws", "macros"] }

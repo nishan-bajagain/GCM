@@ -1,3 +1,5 @@
+//! End-to-end tests for setup, pairing, sessions, client command handling, and recovery.
+
 use std::net::{IpAddr, Ipv4Addr};
 use std::sync::Arc;
 

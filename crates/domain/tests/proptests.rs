@@ -1,3 +1,5 @@
+//! Property-based tests for the domain session state machine and pricing rules.
+
 use gz_domain::{calculate_price, PricingConfig, RoundingRule, Session};
 use gz_shared::{AdminId, CommandId, DeviceId, DeviceStatus, SessionId, SessionStatus};
 use proptest::prelude::*;
@@ -50,7 +52,7 @@ proptest! {
             match action {
                 Action::Extend { minutes, paid, dup } => {
                     let cmd = if dup {
-                        last_ext_cmd.unwrap_or_else(CommandId::new)
+                        last_ext_cmd.unwrap_or_default()
                     } else {
                         CommandId::new()
                     };

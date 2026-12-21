@@ -118,7 +118,6 @@ enum UiEvent {
         needs_first_owner: bool,
     },
     LoggedIn {
-        token: String,
         username: String,
         role: AdminRole,
     },
@@ -213,7 +212,6 @@ async fn api_worker(
                         if let Ok(lr) = resp.json::<LoginResp>().await {
                             token = Some(lr.token.clone());
                             let _ = ui_tx.send(UiEvent::LoggedIn {
-                                token: lr.token,
                                 username: lr.username,
                                 role: lr.role,
                             });
@@ -243,7 +241,6 @@ async fn api_worker(
                         if let Ok(lr) = resp.json::<LoginResp>().await {
                             token = Some(lr.token.clone());
                             let _ = ui_tx.send(UiEvent::LoggedIn {
-                                token: lr.token,
                                 username: lr.username,
                                 role: lr.role,
                             });
@@ -1001,13 +998,13 @@ impl OwnerApp {
                                 self.confirm_end_session = Some(sess.id);
                             }
                         });
-                    } else if dev.status == DeviceStatus::Approved {
-                        if detail_ui.button("Start Session (S)").clicked() {
-                            self.session_modal_open = Some(SessionModalMode::Start(dev.id));
-                            let _ = self.cmd_tx.try_send(ApiCommand::QuoteSession {
-                                minutes: self.session_modal_minutes,
-                            });
-                        }
+                    } else if dev.status == DeviceStatus::Approved
+                        && detail_ui.button("Start Session (S)").clicked()
+                    {
+                        self.session_modal_open = Some(SessionModalMode::Start(dev.id));
+                        let _ = self.cmd_tx.try_send(ApiCommand::QuoteSession {
+                            minutes: self.session_modal_minutes,
+                        });
                     }
 
                     detail_ui.separator();

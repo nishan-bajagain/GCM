@@ -6,6 +6,7 @@ use time::OffsetDateTime;
 use crate::errors::SharedError;
 use crate::ids::{AdminId, AuditLogId, CommandId, DeviceId, MessageId, SessionId};
 use crate::version::{MIN_PROTOCOL_VERSION, PROTOCOL_VERSION};
+use crate::APP_VERSION;
 
 /// Versioned protocol envelope wrapping every network and IPC message.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

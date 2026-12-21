@@ -38,7 +38,7 @@ async fn setup_test_server() -> anyhow::Result<(Arc<AppState>, axum::Router)> {
 
 #[tokio::test]
 async fn e2e_setup_pair_approve_session_and_adversarial_checks() {
-    let (state, router) = setup_test_server().await;
+    let (state, router) = setup_test_server().await.expect("test server");
 
     // 1. First-run owner setup
     let setup_req = Request::builder()
@@ -234,7 +234,7 @@ async fn e2e_setup_pair_approve_session_and_adversarial_checks() {
 
 #[tokio::test]
 async fn perf_50_simulated_snapshot_requests_under_budget() {
-    let (_state, router) = setup_test_server().await;
+    let (_state, router) = setup_test_server().await.expect("test server");
     let start = std::time::Instant::now();
     for _ in 0..50 {
         let req = Request::builder()

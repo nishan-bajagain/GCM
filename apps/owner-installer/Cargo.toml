@@ -13,6 +13,5 @@ workspace = true
 anyhow.workspace = true
 eframe.workspace = true
 gz-installer-core.workspace = true
-gz-logging.workspace = true
 gz-shared.workspace = true
 gz-ui-kit.workspace = true

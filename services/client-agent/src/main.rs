@@ -76,7 +76,7 @@ async fn run_named_pipe_server(engine: Arc<AgentEngine>) {
 
     let mut first = true;
     loop {
-        let Ok(mut server) = create_acl_named_pipe_server(CLIENT_IPC_PIPE_NAME, first) else {
+        let Ok(server) = create_acl_named_pipe_server(CLIENT_IPC_PIPE_NAME, first) else {
             tokio::time::sleep(std::time::Duration::from_secs(2)).await;
             continue;
         };

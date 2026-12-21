@@ -19,23 +19,21 @@ use lan_server::{build_router, AppState, ServerConfig, ServerKeyMaterial};
 use time::{Duration, OffsetDateTime};
 use tower::ServiceExt;
 
-async fn setup_test_server() -> (Arc<AppState>, axum::Router) {
-    let db = Database::open_in_memory().await.expect("mem db");
+async fn setup_test_server() -> anyhow::Result<(Arc<AppState>, axum::Router)> {
+    let db = Database::open_in_memory().await?;
     let repo = SqliteZoneRepository::new(db);
-    let keys =
-        ServerKeyMaterial::generate("TestZone", IpAddr::V4(Ipv4Addr::LOCALHOST)).expect("keys");
+    let keys = ServerKeyMaterial::generate("TestZone", IpAddr::V4(Ipv4Addr::LOCALHOST))?;
     let cfg = ServerConfig::default();
     let state = AppState::new(
         cfg,
         repo,
-        keys.command_signing_key().expect("cmd key"),
-        keys.admin_token_key().expect("adm key"),
+        keys.command_signing_key()?,
+        keys.admin_token_key()?,
         keys.ca_bundle,
     )
-    .await
-    .expect("app state");
+    .await?;
     let router = build_router(state.clone());
-    (state, router)
+    Ok((state, router))
 }
 
 #[tokio::test]

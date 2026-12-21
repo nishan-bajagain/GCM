@@ -12,11 +12,8 @@ workspace = true
 [dependencies]
 base64.workspace = true
 blake3.workspace = true
-gz-shared.workspace = true
-hex.workspace = true
 rcgen.workspace = true
 rustls.workspace = true
-rustls-pki-types.workspace = true
 serde.workspace = true
 subtle.workspace = true
 thiserror.workspace = true

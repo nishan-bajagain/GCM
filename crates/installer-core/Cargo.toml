@@ -11,10 +11,11 @@ workspace = true
 
 [dependencies]
 ed25519-dalek.workspace = true
-gz-authentication.workspace = true
-gz-shared.workspace = true
 gz-windows-integration.workspace = true
 hex.workspace = true
 postcard.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+rand.workspace = true

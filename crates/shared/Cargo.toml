@@ -16,4 +16,3 @@ postcard.workspace = true
 thiserror.workspace = true
 time.workspace = true
 uuid.workspace = true
-zeroize.workspace = true

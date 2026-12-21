@@ -576,14 +576,10 @@ dependencies = [
  "gz-shared",
  "gz-windows-integration",
  "hex",
- "serde",
- "serde_json",
  "time",
  "tokio",
- "tokio-rustls",
  "tokio-tungstenite 0.26.2",
  "tracing",
- "zeroize",
 ]
 
 [[package]]
@@ -596,8 +592,6 @@ dependencies = [
  "gz-domain",
  "gz-installer-core",
  "gz-local-storage",
- "gz-logging",
- "gz-pki",
  "gz-shared",
  "gz-ui-kit",
  "gz-windows-integration",
@@ -616,13 +610,11 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "eframe",
- "gz-logging",
  "gz-networking",
  "gz-shared",
  "gz-ui-kit",
  "gz-windows-integration",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -1518,7 +1510,6 @@ dependencies = [
  "chacha20poly1305",
  "gz-domain",
  "gz-shared",
- "hex",
  "rand 0.8.8",
  "serde",
  "serde_json",
@@ -1545,11 +1536,10 @@ name = "gz-installer-core"
 version = "0.1.0"
 dependencies = [
  "ed25519-dalek",
- "gz-authentication",
- "gz-shared",
  "gz-windows-integration",
  "hex",
  "postcard",
+ "rand 0.8.8",
  "serde",
  "thiserror 2.0.21",
 ]
@@ -1600,11 +1590,8 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "blake3",
- "gz-shared",
- "hex",
  "rcgen",
  "rustls",
- "rustls-pki-types",
  "serde",
  "subtle",
  "thiserror 2.0.21",
@@ -1621,7 +1608,6 @@ dependencies = [
  "thiserror 2.0.21",
  "time",
  "uuid",
- "zeroize",
 ]
 
 [[package]]
@@ -1640,9 +1626,7 @@ dependencies = [
  "serde",
  "thiserror 2.0.21",
  "tokio",
- "tracing",
  "windows",
- "windows-service",
 ]
 
 [[package]]
@@ -2116,7 +2100,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",
- "base64 0.22.1",
  "client-agent",
  "ed25519-dalek",
  "futures-util",
@@ -2141,7 +2124,6 @@ dependencies = [
  "tower",
  "tower-http",
  "tracing",
- "zeroize",
 ]
 
 [[package]]
@@ -2802,7 +2784,6 @@ dependencies = [
  "eframe",
  "gz-database",
  "gz-domain",
- "gz-logging",
  "gz-shared",
  "gz-ui-kit",
  "gz-windows-integration",
@@ -2811,7 +2792,6 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -2821,8 +2801,6 @@ dependencies = [
  "anyhow",
  "eframe",
  "gz-installer-core",
- "gz-logging",
- "gz-shared",
  "gz-ui-kit",
 ]
 
@@ -4932,12 +4910,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "widestring"
-version = "1.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72069c3113ab32ab29e5584db3c6ec55d416895e60715417b5b883a357c3e471"
-
-[[package]]
 name = "winapi"
 version = "0.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5035,17 +5007,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "56f42bd332cc6c8eac5af113fc0c1fd6a8fd2aa08a0119358686e5160d0586c6"
 dependencies = [
  "windows-link 0.1.3",
-]
-
-[[package]]
-name = "windows-service"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "857224b3b211c6f3616921f081ee54721ee3ad2ace2fac6a6337e032f7b4dcf2"
-dependencies = [
- "bitflags 2.13.2",
- "widestring",
- "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -273,6 +273,7 @@ pub trait ZoneRepository: Send + Sync {
     ) -> Result<SessionRecord, DatabaseError>;
 
     /// Updates session status (e.g. `Warning`, `Expired`, `Ended`) and logs a session event.
+    #[allow(clippy::too_many_arguments)]
     async fn transition_session_status_tx(
         &self,
         session_id: SessionId,

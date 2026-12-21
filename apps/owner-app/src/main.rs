@@ -11,8 +11,7 @@ use eframe::egui;
 use gz_database::{AuditLogRecord, PackageRecord, RevenueReport, ZoneSettingsRecord};
 use gz_domain::PriceQuote;
 use gz_shared::{
-    AdminRole, DeviceId, DeviceStatus, OwnerWsEvent, PaymentMethod, SessionId, SessionStatus,
-    ZoneSnapshot,
+    AdminRole, DeviceId, DeviceStatus, PaymentMethod, SessionId, SessionStatus, ZoneSnapshot,
 };
 use gz_ui_kit::{apply_zone_theme, format_countdown, format_minor_currency, palette, status_color};
 use gz_windows_integration::{is_windows_service_running, start_windows_service};
@@ -925,7 +924,7 @@ impl OwnerApp {
         }
 
         ui.columns(2, |cols| {
-            egui::ScrollArea::vertical().show(&cols[0], |ui| {
+            egui::ScrollArea::vertical().show(&mut cols[0], |ui| {
                 for dev in &snap.devices {
                     if !self.search_query.is_empty()
                         && !dev

@@ -14,7 +14,6 @@ anyhow.workspace = true
 eframe.workspace = true
 gz-database.workspace = true
 gz-domain.workspace = true
-gz-logging.workspace = true
 gz-shared.workspace = true
 gz-ui-kit.workspace = true
 gz-windows-integration.workspace = true
